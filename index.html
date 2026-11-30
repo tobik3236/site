@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Қауіпсіздік ережелері және эвакуация</title>
+<style>
+:root{--bg:#e6f0ff;--bg2:#d6e6ff;--card:#fff;--text:#14213d;--muted:#52627f;--line:#c3d6f5;--blue:#2563eb;--navy:#12306e;--yellow:#fbbf24;--soft:#e0ebff;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);display:flex;justify-content:center;gap:6px;padding:11px 16px;overflow-x:auto;white-space:nowrap}
+nav a{color:#b9cdf5;text-decoration:none;font-size:14px;padding:7px 16px;border-radius:99px;transition:.2s}
+nav a:hover,nav a.on{background:var(--yellow);color:var(--navy);font-weight:600}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#12306e,#2563eb);color:#fff;padding:70px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(28px,5.2vw,48px);line-height:1.13;margin:0 0 18px;letter-spacing:-.02em}
+.hero h1 span{color:var(--yellow)}
+.hero p{color:#d6e4ff;font-size:18px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);padding:13px 30px;border-radius:12px;text-decoration:none;font-weight:700}
+.heroimg{border-radius:22px;overflow:hidden;border:5px solid rgba(255,255,255,.25);box-shadow:0 20px 50px rgba(0,0,0,.35);background:#0d2455}
+.heroimg img{width:100%;height:100%;min-height:240px;max-height:340px;object-fit:cover;display:block}
+section{padding:64px 0}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px;color:var(--navy);letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 14px rgba(18,48,110,.06);transition:.25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(37,99,235,.18)}
+.card h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.k{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:var(--yellow);padding:3px 11px;border-radius:99px;margin-bottom:10px}
+.card ul{margin:0;padding-left:18px;color:var(--muted)}
+.card li{margin:4px 0}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:34px}
+.sign{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.sign img{width:100%;max-width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 10px}
+.sign span{font-size:14px;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:34px}
+.num{background:var(--navy);border-radius:16px;text-align:center;padding:18px 8px;color:#fff}
+.num b{display:block;font-size:34px;color:var(--yellow)}
+.num span{color:#b9cdf5;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+.two h3{margin:0 0 14px;color:var(--navy)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 58px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.note{background:#fff3d6;border-left:5px solid var(--yellow);border-radius:10px;padding:14px 18px;margin-top:28px}
+.photo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.photo img{width:100%;display:block;border-radius:10px}
+.cap{color:var(--muted);font-size:13px;margin:8px 4px 2px}
+.plan svg{width:100%;height:auto;display:block}
+.check{display:grid;gap:10px;margin:0 0 40px}
+.check label{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.check input:checked+span{color:var(--ok);text-decoration:line-through}
+.result{font-weight:700;color:var(--navy);margin:-24px 0 36px;min-height:26px}
+.final{background:linear-gradient(135deg,#12306e,#2563eb);color:#fff;border-radius:24px;padding:36px 28px;text-align:center}
+.final h3{font-size:clamp(22px,4vw,32px);margin:0 0 10px}
+.final p{color:#d6e4ff;margin:0 0 22px}
+.final .row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.final .row img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:16px;padding:10px}
+.final .big{display:inline-block;margin-top:22px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:22px;padding:10px 30px;border-radius:99px}
+footer{background:var(--navy);text-align:center;color:#b9cdf5;padding:26px 20px;font-size:14px}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><a href="#rules">Ережелер</a><a href="#docs">Нұсқаулықтар</a><a href="#evac">Эвакуация</a><a href="#end">Қорытынды</a></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>Қауіпсіздік ережелері, <span>ресми нұсқаулықтар</span> және эвакуация бағыттары</h1>
+<p>Физика кабинетінде жұмыс істеу, электр құралдарын қолдану және төтенше жағдайда дұрыс әрекет ету туралы ақпарат.</p>
+<a class="btn" href="#rules">Бастау</a>
+</div>
+<div class="heroimg"><img alt="Эвакуация белгісі" src="https://commons.wikimedia.org/wiki/Special:FilePath/Green_Cross_evacuation_plan_sign,_Groningen_(2019).jpg?width=900" onerror="this.parentNode.style.display='none'"></div>
+</div></header>
+
+<section id="rules"><div class="wrap">
+<h2 class="reveal">Қауіпсіздік ережелері</h2>
+<p class="sub reveal">Физика зертханасында жұмыс істеудің негізгі талаптары</p>
+<div class="grid">
+<div class="card reveal"><span class="k">Жұмыс алдында</span><h3>Дайындық</h3><ul><li>Мұғалімнің нұсқауын мұқият тыңдаңыз</li><li>Құралдардың бүтіндігін тексеріңіз</li><li>Қолыңыз құрғақ болсын</li><li>Жұмыс орнында артық зат болмасын</li></ul></div>
+<div class="card reveal"><span class="k">Электр тогы</span><h3>Электр қауіпсіздігі</h3><ul><li>Құралды мұғалімсіз қосуға болмайды</li><li>Зақымдалған сымдарды қолданбаңыз</li><li>Розеткаға су тигізбеңіз</li><li>Тізбекті жинап болғаннан кейін ғана қосыңыз</li></ul></div>
+<div class="card reveal"><span class="k">Қыздыру</span><h3>Ыстық денелер</h3><ul><li>Қыздырғышты бақылаусыз қалдырмаңыз</li><li>Ыстық заттарды қыстырғышпен ұстаңыз</li><li>Шыны ыдыстарды абайлап қолданыңыз</li><li>Тұтанғыш заттарды алыс ұстаңыз</li></ul></div>
+<div class="card reveal"><span class="k">Оптика, лазер</span><h3>Көз қорғанысы</h3><ul><li>Лазер сәулесін көзге бағыттамаңыз</li><li>Айна мен линзаларды сындырмаңыз</li><li>Жарық көздеріне ұзақ қарамаңыз</li></ul></div>
+<div class="card reveal"><span class="k">Механика</span><h3>Жүктер мен жабдықтар</h3><ul><li>Жүктерді тұрақты бекітіңіз</li><li>Қозғалатын бөліктерге қол тигізбеңіз</li><li>Жүгірмеңіз, итермеңіз</li></ul></div>
+<div class="card reveal"><span class="k">Жұмыстан кейін</span><h3>Аяқтау</h3><ul><li>Құралдарды өшіріп, орнына қойыңыз</li><li>Жұмыс орнын жинаңыз</li><li>Қолыңызды жуыңыз</li><li>Ақау болса, мұғалімге хабарлаңыз</li></ul></div>
+</div>
+<div class="signs">
+<div class="sign reveal"><img alt="Электр қауіпі" src="https://commons.wikimedia.org/wiki/Special:FilePath/ISO_7010_W012.svg?width=300" onerror="this.parentNode.style.display='none'"><span>Электр қауіпі</span></div>
+<div class="sign reveal"><img alt="Өрт сөндіргіш" src="https://commons.wikimedia.org/wiki/Special:FilePath/ISO_7010_F001.svg?width=300" onerror="this.parentNode.style.display='none'"><span>Өрт сөндіргіш</span></div>
+<div class="sign reveal"><img alt="Алғашқы көмек" src="https://commons.wikimedia.org/wiki/Special:FilePath/ISO_7010_E003.svg?width=300" onerror="this.parentNode.style.display='none'"><span>Алғашқы көмек</span></div>
+<div class="sign reveal"><img alt="Шығу" src="https://commons.wikimedia.org/wiki/Special:FilePath/Emergency_Exit_ISO_Pictogram_(green).svg?width=300" onerror="this.parentNode.style.display='none'"><span>Эвакуациялық шығу</span></div>
+</div>
+</div></section>
+
+<section id="docs"><div class="wrap">
+<h2 class="reveal">Ресми нұсқаулықтар</h2>
+<p class="sub reveal">Төтенше жағдай қызметтерінің нөмірлері және алғашқы әрекеттер</p>
+<div class="nums reveal">
+<div class="num"><b>101</b><span>Өрт сөндіру</span></div>
+<div class="num"><b>102</b><span>Полиция</span></div>
+<div class="num"><b>103</b><span>Жедел жәрдем</span></div>
+<div class="num"><b>104</b><span>Газ қызметі</span></div>
+<div class="num"><b>112</b><span>Бірыңғай нөмір</span></div>
+</div>
+<div class="two">
+<div class="reveal"><h3>Өрт шықса</h3>
+<ol class="steps"><li>Мұғалімге немесе жақын адамдарға бірден хабарлаңыз</li><li>101 немесе 112 нөміріне қоңырау шалыңыз</li><li>Электр құралдарын өшіріңіз</li><li>Эвакуация жоспары бойынша ғимараттан шығыңыз</li></ol></div>
+<div class="reveal"><h3>Электр тогы соқса</h3>
+<ol class="steps"><li>Алдымен қуат көзін өшіріңіз</li><li>Жәбірленушіге жалаң қолмен тимеңіз, құрғақ диэлектрик зат қолданыңыз</li><li>103 немесе 112 нөміріне қоңырау шалыңыз</li><li>Көмек келгенше алғашқы көмек көрсетіңіз</li></ol></div>
+</div>
+<div class="note reveal"><b>Негізгі ереже.</b> Дүрбелеңге түспеңіз, мұғалімнің нұсқауын орындаңыз және бұзылған құралдарды өз бетіңізше жөндемеңіз.</div>
+</div></section>
+
+<section id="evac"><div class="wrap">
+<h2 class="reveal">Эвакуация бағыттары</h2>
+<p class="sub reveal">Төтенше жағдайда ғимараттан қауіпсіз шығу тәртібі</p>
+<div class="two">
+<div class="reveal">
+<div class="photo plan">
+<svg viewBox="0 0 400 270" role="img" aria-label="Эвакуация схемасы">
+<rect x="8" y="8" width="384" height="254" rx="8" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/>
+<rect x="24" y="24" width="170" height="106" rx="6" fill="#d6e6ff" stroke="#2563eb"/>
+<text x="109" y="80" text-anchor="middle" fill="#14213d" font-size="13">Физика кабинеті</text>
+<rect x="206" y="24" width="170" height="106" rx="6" fill="#fff" stroke="#9db4dc"/>
+<text x="291" y="80" text-anchor="middle" fill="#52627f" font-size="13">Басқа кабинет</text>
+<text x="190" y="172" text-anchor="middle" fill="#52627f" font-size="12">Дәліз</text>
+<rect x="24" y="206" width="96" height="42" rx="6" fill="#fff" stroke="#9db4dc" stroke-dasharray="4"/>
+<text x="72" y="231" text-anchor="middle" fill="#52627f" font-size="12">Саты</text>
+<path d="M109 118 V166 H44 V204" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="7 5"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M291 118 V166 H336" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="7 5"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="336" y="144" width="48" height="44" rx="6" fill="#16a34a"/>
+<text x="360" y="171" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">ШЫҒУ</text>
+<circle cx="109" cy="118" r="6" fill="#dc2626"/>
+<text x="120" y="122" fill="#14213d" font-size="11">Сіз осындасыз</text>
+</svg>
+<p class="cap">Үлгі схема. Нақты жоспар кабинет есігінде ілулі тұрады.</p>
+</div>
+<div class="photo" style="margin-top:18px">
+<img alt="План эвакуации" src="https://commons.wikimedia.org/wiki/Special:FilePath/Коряжемский_культурно-досуговый_центр_._План_эвакуации._2_этаж.JPG?width=900" onerror="this.parentNode.style.display='none'">
+<p class="cap">Нақты эвакуация жоспарының мысалы (орыс тілінде)</p>
+</div>
+</div>
+<div class="reveal">
+<ol class="steps">
+<li>Дабыл естілсе, жұмысты тоқтатып, құралдарды өшіріңіз</li>
+<li>Жеке заттарды алмай, мұғалімнің соңынан жүріңіз</li>
+<li>Тек эвакуация жоспарындағы жолмен жүріңіз</li>
+<li>Лифтті пайдаланбаңыз, баспен түсіңіз</li>
+<li>Түтін болса, ауызды дымқыл орамалмен жауып, еңкейіп жүріңіз</li>
+<li>Жиналу орнына барып, санақтан өтіңіз</li>
+<li>Рұқсат болмайынша ғимаратқа қайтпаңыз</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section id="end"><div class="wrap">
+<h2 class="reveal">Қорытынды</h2>
+<p class="sub reveal">Өзіңді тексер: бәрін білесің бе?</p>
+<div class="check reveal" id="chk">
+<label><input type="checkbox"><span>Мен төтенше жағдай нөмірлерін білемін (101, 102, 103, 112)</span></label>
+<label><input type="checkbox"><span>Мен физика кабинетінен шығатын жолды білемін</span></label>
+<label><input type="checkbox"><span>Мен электр құралдарын мұғалімсіз қоспаймын</span></label>
+<label><input type="checkbox"><span>Дабыл болса, лифтпен емес, баспен түсемін</span></label>
+<label><input type="checkbox"><span>Мен жиналу орнын білемін</span></label>
+</div>
+<div class="result" id="res"></div>
+<div class="final reveal">
+<h3>Қауіпсіздік бәрінен бұрын</h3>
+<p>Ережені білу өзіңді де, достарыңды да қорғайды.</p>
+<div class="row">
+<img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/ISO_7010_F001.svg?width=200" onerror="this.style.display='none'">
+<img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/ISO_7010_E003.svg?width=200" onerror="this.style.display='none'">
+<img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Emergency_Exit_ISO_Pictogram_(green).svg?width=200" onerror="this.style.display='none'">
+</div>
+<span class="big">112</span>
+</div>
+</div></section>
+
+<footer>Физика пәні бойынша ақпараттық жоба</footer>
+
+<script>
+(function(){
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var links=document.querySelectorAll('nav a'),secs=[].slice.call(document.querySelectorAll('section'));
+addEventListener('scroll',function(){var y=scrollY+120,cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})},{passive:true});
+var boxes=document.querySelectorAll('#chk input'),res=document.getElementById('res');
+boxes.forEach(function(b){b.addEventListener('change',function(){var n=0;boxes.forEach(function(x){if(x.checked)n++});res.textContent=n===boxes.length?'Тамаша! Сен қауіпсіздік ережелерін жақсы білесің.':n+' / '+boxes.length})});
+})();
+</script>
+</body>
+</html>
